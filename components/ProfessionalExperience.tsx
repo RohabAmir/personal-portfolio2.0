@@ -186,11 +186,14 @@ const formatDuration = (startDate: string, endDate?: string): string => {
   const effectiveEnd = endDate
     ? new Date(end.getFullYear(), end.getMonth() + 1, 1)
     : end;
+  // Ongoing roles count whole calendar months (Nov 2025 → Dec 2026 =
+  // 1 yr 1 mo, flipping on the 1st of each month); ended roles keep the
+  // end month inclusive.
   const months = Math.max(
     0,
     (effectiveEnd.getFullYear() - start.getFullYear()) * 12 +
       (effectiveEnd.getMonth() - start.getMonth()) -
-      (effectiveEnd.getDate() < start.getDate() ? 1 : 0),
+      (endDate && effectiveEnd.getDate() < start.getDate() ? 1 : 0),
   );
   if (months < 1) return "<1 mo";
   if (months < 12) return pluralizeMonths(months);
