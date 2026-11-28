@@ -19,6 +19,9 @@ import SketchHighlight from "./ui/SketchHighlight";
 
 /* ── content ────────────────────────────────────────────────────────────── */
 
+/** Years of professional experience — bump this one number when it changes. */
+const YEARS_OF_EXPERIENCE = 5;
+
 const pillars = [
   {
     title: "Model-agnostic",
@@ -44,6 +47,37 @@ const orbitTools: { label: string; Icon: IconType }[] = [
   { label: "MCP", Icon: LuPlug },
   { label: "Automations", Icon: LuWorkflow },
 ];
+
+/* ── hand-drawn tick that sketches itself in on scroll ─────────────────── */
+
+const SketchTick = ({ delay = 0 }: { delay?: number }) => {
+  const reduce = useReducedMotion();
+  return (
+    <motion.svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className="mt-0.5 h-5 w-5 shrink-0 overflow-visible text-[#634196] dark:text-purple"
+      initial={reduce ? false : { scale: 0.6, rotate: -12, opacity: 0 }}
+      whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
+      viewport={{ once: true, amount: 0.8 }}
+      transition={{ type: "spring", stiffness: 260, damping: 14, delay }}
+    >
+      {/* slightly wobbly stroke so it reads as drawn by hand */}
+      <motion.path
+        d="M3.2 12.6 C4.6 13.6 6.4 15.6 8.4 19.2 C10.6 14 14.6 8.4 21 3.6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={reduce ? false : { pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true, amount: 0.8 }}
+        transition={{ duration: 0.55, ease: [0.65, 0, 0.35, 1], delay: delay + 0.1 }}
+      />
+    </motion.svg>
+  );
+};
 
 const PARTNER_NETWORK_URL =
   "https://www.anthropic.com/news/claude-partner-network";
@@ -206,22 +240,28 @@ const AIEcosystem = () => {
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-white-200">
             AI-assisted development and LLM-powered workflows sit at the core of
-            how I work. 5+ years of experience. Since the start of 2026, I&#39;ve
+            how I work.{" "}
+            <span className="font-semibold text-[#634196] dark:text-purple">
+              {YEARS_OF_EXPERIENCE}+
+            </span>{" "}
+            years of experience.{" "}
+            Since the start of 2026, I&#39;ve
             built my delivery process around LLMs and AI coding agents. I go
             from idea to working prototype in hours, then harden it into
             business-ready software.
           </p>
 
           <dl className="mt-10 max-w-xl border-t border-[#634196] dark:border-purple/25">
-            {pillars.map((p) => (
+            {pillars.map((p, i) => (
               <div
                 key={p.title}
-                className="grid gap-1 border-b border-[#634196] py-4 sm:grid-cols-[200px_1fr] sm:gap-6 dark:border-purple/25"
+                className="grid gap-1 border-b border-[#634196] py-4 sm:grid-cols-[230px_1fr] sm:gap-6 dark:border-purple/25"
               >
-                <dt className="text-[15px] font-medium text-[#0b1a3a] dark:text-white">
+                <dt className="flex items-start gap-3 text-[15px] font-medium text-[#0b1a3a] dark:text-white">
+                  <SketchTick delay={i * 0.18} />
                   {p.title}
                 </dt>
-                <dd className="text-sm text-slate-600 dark:text-white-100">
+                <dd className="pl-8 text-sm text-slate-600 sm:pl-0 dark:text-white-100">
                   {p.body}
                 </dd>
               </div>
