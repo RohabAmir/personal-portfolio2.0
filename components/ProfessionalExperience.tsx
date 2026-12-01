@@ -317,10 +317,19 @@ const TimelineItem = memo(function TimelineItem({
           <div className="flex min-w-0 items-start gap-4">
             <CompanyLogo src={item.logo} company={item.company} />
             <div className="min-w-0">
+              {/* mobile: status badge sits above the title instead of crowding the date row */}
+              {item.current && (
+                <div className="mb-1.5 sm:hidden">
+                  <CurrentPill />
+                </div>
+              )}
               <h3 className="text-base font-bold leading-snug text-slate-900 dark:text-white sm:text-lg">
                 {item.role}
-                <span className="mx-2 text-slate-300 dark:text-white/25">·</span>
-                <span className="text-[#634196] dark:text-purple">{item.company}</span>
+                <span className="mx-2 hidden text-slate-300 dark:text-white/25 sm:inline">·</span>
+                {/* mobile: company on its own line so long names never break mid-title */}
+                <span className="mt-0.5 block text-[15px] text-[#634196] dark:text-purple sm:mt-0 sm:inline sm:text-lg">
+                  {item.company}
+                </span>
               </h3>
 
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500 dark:text-neutral-400 sm:text-[13px]">
@@ -343,15 +352,19 @@ const TimelineItem = memo(function TimelineItem({
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2.5 pl-16 sm:flex-col sm:items-end sm:gap-1.5 sm:pl-0 sm:pt-1">
+          <div className="flex shrink-0 flex-col items-start gap-1 pl-16 sm:items-end sm:gap-1.5 sm:pl-0 sm:pt-1">
             <div className="flex items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-xs text-slate-500 dark:text-neutral-400">
-                <HiOutlineCalendarDays className="h-3.5 w-3.5 sm:hidden" />
+                <HiOutlineCalendarDays className="h-3.5 w-3.5 shrink-0 text-[#634196] dark:text-purple sm:hidden" />
                 {item.dateRange}
               </span>
-              {item.current && <CurrentPill />}
+              {item.current && (
+                <span className="hidden sm:inline-flex">
+                  <CurrentPill />
+                </span>
+              )}
             </div>
-            <span className="font-mono text-[11px] text-slate-400 dark:text-neutral-500">
+            <span className="whitespace-nowrap pl-5 font-mono text-[11px] text-slate-400 dark:text-neutral-500 sm:pl-0">
               <DurationLabel item={item} />
             </span>
           </div>
