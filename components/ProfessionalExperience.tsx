@@ -352,9 +352,9 @@ const TimelineItem = memo(function TimelineItem({
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-col items-start gap-1 pl-16 sm:items-end sm:gap-1.5 sm:pl-0 sm:pt-1">
+          <div className="flex shrink-0 flex-nowrap items-center gap-1.5 pl-16 sm:flex-col sm:items-end sm:gap-1.5 sm:pl-0 sm:pt-1">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-xs text-slate-500 dark:text-neutral-400">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-[11px] text-slate-500 dark:text-neutral-400 sm:text-xs">
                 <HiOutlineCalendarDays className="h-3.5 w-3.5 shrink-0 text-[#634196] dark:text-purple sm:hidden" />
                 {item.dateRange}
               </span>
@@ -364,7 +364,8 @@ const TimelineItem = memo(function TimelineItem({
                 </span>
               )}
             </div>
-            <span className="whitespace-nowrap pl-5 font-mono text-[11px] text-slate-400 dark:text-neutral-500 sm:pl-0">
+            <span className="whitespace-nowrap font-mono text-[11px] text-slate-400 dark:text-neutral-500">
+              <span aria-hidden className="mr-1.5 text-slate-300 dark:text-white/25 sm:hidden">·</span>
               <DurationLabel item={item} />
             </span>
           </div>

@@ -228,9 +228,6 @@ const RecentProjects = () => {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{
-          background: "var(--tech-stack-glow)",
-        }}
       />
 
       <h1 className="heading relative dark:text-white text-black">
